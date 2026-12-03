@@ -1,4 +1,4 @@
-(<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -43,12 +43,28 @@ p{line-height:1.8}
   padding:30px 20px;
   background:radial-gradient(circle at top,#fff 0,#fff1f4 55%,#f9e2e9 100%);
 }
-.lock-card{max-width:520px;width:100%;padding:35px 22px;background:#ffffffd9;border:1px solid #f0dce2;border-radius:24px;box-shadow:0 12px 35px #9e627014}
+.lock-card{
+  max-width:520px;width:100%;padding:35px 22px;
+  background:#ffffffd9;border:1px solid #f0dce2;
+  border-radius:24px;box-shadow:0 12px 35px #9e627014
+}
 .lock-heart{font-size:55px;animation:heartbeat 1.8s infinite}
-.countdown-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:25px auto;max-width:430px}
-.countdown-unit{background:#fff;border:1px solid #f0dce2;border-radius:14px;padding:13px 5px}
-.countdown-unit strong{display:block;font-size:clamp(23px,6vw,34px);font-weight:normal;color:#a45470}
-.countdown-unit span{font:10px Arial,sans-serif;letter-spacing:1px;color:#bd8797;text-transform:uppercase}
+.countdown-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:9px;margin:25px auto;max-width:430px
+}
+.countdown-unit{
+  background:#fff;border:1px solid #f0dce2;
+  border-radius:14px;padding:13px 5px
+}
+.countdown-unit strong{
+  display:block;font-size:clamp(23px,6vw,34px);
+  font-weight:normal;color:#a45470
+}
+.countdown-unit span{
+  font:10px Arial,sans-serif;letter-spacing:1px;
+  color:#bd8797;text-transform:uppercase
+}
 
 /* Opening */
 #entrance{
@@ -94,14 +110,20 @@ p{line-height:1.8}
 .hero p{max-width:480px;margin:15px auto}
 
 /* Music and voice */
-.audio-card{max-width:520px;margin:25px auto;padding:25px;background:#fff;border-radius:20px;border:1px solid #f0dce2}
+.audio-card{
+  max-width:520px;margin:25px auto;padding:25px;
+  background:#fff;border-radius:20px;border:1px solid #f0dce2
+}
 .audio-card audio{width:100%;margin-top:12px}
 .audio-note{font:13px Arial,sans-serif;color:#a77b88}
 .voice-icon{font-size:38px}
 
 /* Our story */
 .timeline{max-width:650px;margin:30px auto;text-align:left}
-.story-item{position:relative;margin:0 0 25px 12px;padding:5px 10px 20px 28px;border-left:2px solid #e8bdca}
+.story-item{
+  position:relative;margin:0 0 25px 12px;
+  padding:5px 10px 20px 28px;border-left:2px solid #e8bdca
+}
 .story-item:before{
   content:"❤";position:absolute;left:-10px;top:0;
   background:#fff7f8;color:#c47b91;padding:2px;
@@ -128,7 +150,10 @@ p{line-height:1.8}
 .photo-count{font:13px Arial,sans-serif;color:#a77b88}
 
 /* Notes and letter */
-.note-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;max-width:650px;margin:25px auto}
+.note-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);
+  gap:12px;max-width:650px;margin:25px auto
+}
 .note{
   background:#fff;padding:22px 13px;border:1px solid #f0dce2;
   border-radius:16px;min-height:115px;display:flex;
@@ -164,7 +189,10 @@ p{line-height:1.8}
 }
 .ending-card{max-width:600px}
 .ending-card h2{font-size:clamp(32px,8vw,48px)}
-.ending-photo{width:180px;height:220px;object-fit:cover;border-radius:100px;border:6px solid white}
+.ending-photo{
+  width:180px;height:220px;object-fit:cover;
+  border-radius:100px;border:6px solid white
+}
 .ending-sign{font-style:italic;font-size:20px;color:#a45470}
 
 /* Floating petals */
@@ -180,12 +208,18 @@ p{line-height:1.8}
   position:fixed;inset:0;z-index:100;background:#130d13ed;
   display:none;align-items:center;justify-content:center;padding:20px;
 }
-#photoViewer img{max-width:100%;max-height:85vh;object-fit:contain;border-radius:12px}
+#photoViewer img{
+  max-width:100%;max-height:85vh;object-fit:contain;border-radius:12px
+}
 #photoViewer button{
   position:absolute;top:20px;right:20px;border:0;
-  background:white;color:#75485a;border-radius:50%;width:42px;height:42px;font-size:22px;
+  background:white;color:#75485a;border-radius:50%;
+  width:42px;height:42px;font-size:22px;
 }
-footer{padding:25px;background:#fff0f3;color:#a77b88;font:12px Arial,sans-serif;letter-spacing:1px}
+footer{
+  padding:25px;background:#fff0f3;color:#a77b88;
+  font:12px Arial,sans-serif;letter-spacing:1px
+}
 
 @media(max-width:480px){
   section{padding:52px 16px}
@@ -204,12 +238,14 @@ footer{padding:25px;background:#fff0f3;color:#a77b88;font:12px Arial,sans-serif;
     <div class="small">A little surprise is waiting</div>
     <h1 style="font-size:clamp(38px,9vw,55px);margin:15px 0">For Baby</h1>
     <p>This little world will open on your special day.</p>
+
     <div class="countdown-grid" aria-live="polite">
       <div class="countdown-unit"><strong id="days">00</strong><span>Days</span></div>
       <div class="countdown-unit"><strong id="hours">00</strong><span>Hours</span></div>
       <div class="countdown-unit"><strong id="minutes">00</strong><span>Minutes</span></div>
       <div class="countdown-unit"><strong id="seconds">00</strong><span>Seconds</span></div>
     </div>
+
     <p class="audio-note">A little world made just for you. ❤️</p>
   </div>
 </section>
@@ -234,15 +270,18 @@ footer{padding:25px;background:#fff0f3;color:#a77b88;font:12px Arial,sans-serif;
   <div class="movie-inner">
     <div class="movie-title">OUR LITTLE WORLD</div>
     <h2 style="color:#f4b7c8">Every picture has a story</h2>
-    <img id="moviePhoto" class="movie-photo" src="assets/photos/photo-01.jpg" alt="Our memory">
+    <img id="moviePhoto" class="movie-photo"
+         src="assets/photos/photo-01.jpg" alt="Our memory">
     <p id="movieCaption" class="movie-caption">
       Some people enter our lives and quietly become our favourite part.
     </p>
     <div class="movie-controls">
-      <button class="btn hidden" id="movieContinue" onclick="openBirthday()">Continue ❤️</button>
+      <button class="btn hidden" id="movieContinue"
+              onclick="openBirthday()">Continue ❤️</button>
     </div>
   </div>
 </section>
+
 <!-- MAIN BIRTHDAY PAGE -->
 <main id="birthdayPage" class="hidden">
 
@@ -257,7 +296,8 @@ footer{padding:25px;background:#fff0f3;color:#a77b88;font:12px Arial,sans-serif;
       such a special part of my life.
     </p>
     <div class="heart" style="font-size:28px">♥ ♥ ♥</div>
-    <button class="btn" onclick="document.getElementById('ourStory').scrollIntoView({behavior:'smooth'})">
+    <button class="btn"
+      onclick="document.getElementById('ourStory').scrollIntoView({behavior:'smooth'})">
       Begin our memories
     </button>
   </section>
@@ -270,8 +310,12 @@ footer{padding:25px;background:#fff0f3;color:#a77b88;font:12px Arial,sans-serif;
       <div class="voice-icon">💌</div>
       <h3>A Message from Muhaz</h3>
       <p>I wanted you to hear this in my own voice. Find a quiet little moment and press play.</p>
-      <button class="btn" id="voiceButton" onclick="toggleVoiceMessage()">Listen to My Voice ❤️</button>
-      <p id="voiceStatus" class="audio-note">A little message, recorded just for you.</p>
+      <button class="btn" id="voiceButton" onclick="toggleVoiceMessage()">
+        Listen to My Voice ❤️
+      </button>
+      <p id="voiceStatus" class="audio-note">
+        A little message, recorded just for you.
+      </p>
     </div>
   </section>
 
@@ -322,8 +366,7 @@ footer{padding:25px;background:#fff0f3;color:#a77b88;font:12px Arial,sans-serif;
       </div>
     </div>
   </section>
-
-  <!-- PHOTO GALLERY -->
+    <!-- PHOTO GALLERY -->
   <section id="gallery">
     <div class="small">Little moments, forever memories</div>
     <h2>Our Memory Gallery 📸</h2>
@@ -331,17 +374,21 @@ footer{padding:25px;background:#fff0f3;color:#a77b88;font:12px Arial,sans-serif;
 
     <div class="gallery-wrap">
       <div class="gallery-frame">
-        <img id="galleryPhoto" src="assets/photos/photo-01.jpg"
-             alt="Memory photo" onclick="showPhotoViewer()">
+        <img id="galleryPhoto"
+             src="assets/photos/photo-01.jpg"
+             alt="Memory photo"
+             onclick="showPhotoViewer()">
         <div id="galleryCaption" class="gallery-caption">
           If I could keep one thing forever, it would be the happiness in these moments.
         </div>
       </div>
+
       <div class="gallery-controls">
         <button onclick="changePhoto(-1)" aria-label="Previous photo">‹</button>
         <span id="photoCount" class="photo-count">1 / 15</span>
         <button onclick="changePhoto(1)" aria-label="Next photo">›</button>
       </div>
+
       <p class="audio-note">Tap the photo to see it bigger.</p>
     </div>
   </section>
@@ -350,6 +397,7 @@ footer{padding:25px;background:#fff0f3;color:#a77b88;font:12px Arial,sans-serif;
   <section id="littleNotes">
     <div class="small">A few things I want you to know</div>
     <h2>Little Notes for You 💌</h2>
+
     <div class="note-grid">
       <div class="note">Your smile can make an ordinary day feel special.</div>
       <div class="note">You are one of my favourite parts of this life.</div>
@@ -364,34 +412,41 @@ footer{padding:25px;background:#fff0f3;color:#a77b88;font:12px Arial,sans-serif;
   <section id="letterSection">
     <div class="small">Open this when you need a reminder</div>
     <h2>A Letter for My Baby</h2>
+
     <div class="letter">
       <h3>My Dearest Baby, ❤️</h3>
+
       <p>
         I don't know if words will ever be enough to explain
         what you mean to me. But I still want to try.
       </p>
+
       <p>
         When I first saw you, I never imagined that one day
         you would become someone I would hold so close to my heart.
         We started with simple conversations, little moments,
         and memories that slowly became important to me.
       </p>
+
       <p>
         We have had our own ups and downs. Not every day has
         been perfect, but every experience has become part of
         the story we share.
       </p>
+
       <p>
         I don't want to promise you a perfect life. I want to
         keep learning, growing, laughing, making memories,
         and standing beside you through the ordinary and
         difficult days.
       </p>
+
       <p>
         On your birthday, I hope you feel loved, appreciated,
         and celebrated. You deserve happiness not just today,
         but on all the days that follow.
       </p>
+
       <p class="signature">Forever yours,<br>Muhaz ❤️</p>
     </div>
   </section>
@@ -401,7 +456,8 @@ footer{padding:25px;background:#fff0f3;color:#a77b88;font:12px Arial,sans-serif;
     <div class="small">Make a little birthday wish</div>
     <h2>One Wish for You 🎂</h2>
     <p>Close your eyes for a moment, make a wish, and tap the cake.</p>
-    <div class="cake" onclick="makeWish()" role="button" aria-label="Make a birthday wish">🎂</div>
+    <div class="cake" onclick="makeWish()" role="button"
+         aria-label="Make a birthday wish">🎂</div>
     <p id="wishText" class="wish-text">Your birthday wish is waiting…</p>
     <p class="audio-note">I hope life gives you more happiness than you can imagine.</p>
   </section>
@@ -410,23 +466,31 @@ footer{padding:25px;background:#fff0f3;color:#a77b88;font:12px Arial,sans-serif;
   <section id="giftSection">
     <div class="small">There is one more little surprise</div>
     <h2>A Little Gift For You 🎁</h2>
+
     <div class="gift-card">
       <p>Something special, wrapped with love.</p>
-      <div class="gift-icon" onclick="openGift()" role="button" aria-label="Open your gift">🎁</div>
+
+      <div class="gift-icon" onclick="openGift()"
+           role="button" aria-label="Open your gift">🎁</div>
+
       <p class="audio-note">Tap the gift to open it.</p>
+
       <div class="gift-message" id="giftMessage">
         <div class="divider"></div>
         <h3 style="font-weight:normal;color:#9f5368">With love, Muhaz ❤️</h3>
+
         <p>
           This little website is my gift to you.
           Every picture, every message, and every small detail
           was placed here with you in mind.
         </p>
+
         <p>
           It may not be something you can hold in your hands,
           but I hope it gives you a memory you can come back to
           whenever you miss me.
         </p>
+
         <div style="font-size:45px">🌷❤️🌷</div>
       </div>
     </div>
@@ -435,32 +499,40 @@ footer{padding:25px;background:#fff0f3;color:#a77b88;font:12px Arial,sans-serif;
   <!-- EMOTIONAL ENDING -->
   <section id="ending">
     <div class="ending-card">
-      <img class="ending-photo" src="assets/photos/photo-01.jpg" alt="Baby">
+      <img class="ending-photo"
+           src="assets/photos/photo-01.jpg" alt="Baby">
+
       <div class="small" style="margin-top:25px">One last thing, Baby</div>
       <h2>This Isn't the End of Our Story</h2>
+
       <p>
         I don't know what tomorrow holds for us, or where life
         will take us.
       </p>
-      <p>
-        But I know this…
-      </p>
+
+      <p>But I know this…</p>
+
       <p>
         I want more ordinary days with you. More silly conversations,
         more memories, more smiles, and more moments that we'll
         remember years from now.
       </p>
+
       <p>
         If life gave me a thousand chances to choose,
         I'd still hope to find my way to you.
       </p>
+
       <p>
         This isn't the end of our story.
         It's just another page waiting to be written.
       </p>
+
       <p class="ending-sign">Forever yours,<br>Muhaz ❤️</p>
       <div class="heart" style="font-size:30px">♥</div>
-      <button class="btn" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+
+      <button class="btn"
+        onclick="window.scrollTo({top:0,behavior:'smooth'})">
         Relive our little world
       </button>
     </div>
@@ -477,48 +549,81 @@ footer{padding:25px;background:#fff0f3;color:#a77b88;font:12px Arial,sans-serif;
   <img id="viewerImage" src="" alt="Expanded memory photo">
 </div>
 
-<!-- AUDIO FILES (controls are intentionally hidden) -->
+<!-- AUDIO FILES -->
 <audio id="ourSong" preload="auto">
   <source src="assets/photos/our-song.mp3" type="audio/mpeg">
 </audio>
+
 <audio id="babyVoice" preload="metadata">
   <source src="assets/photos/baby-voice.mp3" type="audio/mpeg">
-</audio>
-  <script>
+        </audio><script>
 
-// BIRTHDAY COUNTDOWN — midnight, January 1, 2026 (India time)
+// =====================================
+// BIRTHDAY COUNTDOWN
+// January 1, 2027 — India time
+// =====================================
+
 let countdownTimer = null;
-const birthdayDate = new Date("2026-01-01T00:00:00+05:30").getTime();
+
+const birthdayDate = new Date(
+  "2027-01-01T00:00:00+05:30"
+).getTime();
 
 function updateCountdown(){
+
   const distance = birthdayDate - Date.now();
+
   if(distance <= 0){
+
     document.getElementById("lockScreen").classList.add("hidden");
     document.getElementById("entrance").classList.remove("hidden");
+
     clearInterval(countdownTimer);
     return;
   }
-  document.getElementById("days").textContent = String(Math.floor(distance / 86400000)).padStart(2,"0");
-  document.getElementById("hours").textContent = String(Math.floor(distance / 3600000) % 24).padStart(2,"0");
-  document.getElementById("minutes").textContent = String(Math.floor(distance / 60000) % 60).padStart(2,"0");
-  document.getElementById("seconds").textContent = String(Math.floor(distance / 1000) % 60).padStart(2,"0");
+
+  const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((distance / (1000 * 60 * 60)) % 24);
+  const minutes = Math.floor((distance / (1000 * 60)) % 60);
+  const seconds = Math.floor((distance / 1000) % 60);
+
+  document.getElementById("days").textContent =
+    String(days).padStart(2,"0");
+
+  document.getElementById("hours").textContent =
+    String(hours).padStart(2,"0");
+
+  document.getElementById("minutes").textContent =
+    String(minutes).padStart(2,"0");
+
+  document.getElementById("seconds").textContent =
+    String(seconds).padStart(2,"0");
 }
+
 updateCountdown();
 countdownTimer = setInterval(updateCountdown,1000);
 
+
+// =====================================
 // PHOTO LIST
+// =====================================
+
 const photos = Array.from({length:15},(_,i) =>
   `assets/photos/photo-${String(i+1).padStart(2,"0")}.jpg`
 );
 
-// Preload the full slideshow so photos are ready before each transition.
+// Preload photos
 const preloadedPhotos = photos.map(src => {
   const image = new Image();
   image.src = src;
   return image;
 });
 
-// PHOTO CAPTIONS — one unique message for each photo
+
+// =====================================
+// PHOTO CAPTIONS
+// =====================================
+
 const captions = [
   "Some people enter our lives and quietly become our favourite part.",
   "A single smile can become a memory we carry for years.",
@@ -537,172 +642,318 @@ const captions = [
   "And I hope our best memories are still waiting for us."
 ];
 
+
+// =====================================
 // CINEMATIC MOVIE + SONG
+// =====================================
+
 let movieIndex = 0;
 let movieTimer = null;
 
 function startMovie(){
+
   document.getElementById("entrance").classList.add("hidden");
   document.getElementById("movieScreen").classList.remove("hidden");
 
-  // The Open button is a user tap, allowing mobile browsers to start the song.
+  // Start the song after the user's tap
   const song = document.getElementById("ourSong");
+
   song.volume = 0.75;
-  song.play().catch(() => console.log("Check assets/photos/our-song.mp3 if the song does not play."));
+
+  song.play().catch(() => {
+    console.log("Check assets/photos/our-song.mp3 if the song does not play.");
+  });
 
   movieIndex = 0;
+
   document.getElementById("movieContinue").classList.add("hidden");
+
   showMoviePhoto();
+
   clearInterval(movieTimer);
+
+  // 15 photos finish in approximately 25 seconds
   movieTimer = setInterval(() => {
+
     if(movieIndex < photos.length - 1){
+
       movieIndex++;
       showMoviePhoto();
+
     }else{
+
       finishMovie();
+
     }
+
   },1000 * 25 / photos.length);
+}
 
 
 function showMoviePhoto(){
+
   const photo = document.getElementById("moviePhoto");
   const caption = document.getElementById("movieCaption");
   const nextImage = preloadedPhotos[movieIndex];
 
-  // Change the photo only when its image is ready; keep its own caption paired with it.
   const displayPhoto = () => {
+
     photo.style.opacity = "0";
+
     setTimeout(() => {
+
       photo.src = nextImage.src;
       caption.textContent = captions[movieIndex];
       photo.style.opacity = "1";
-    }, 220);
-  
+
+    },220);
+  };
 
   if(nextImage.complete && nextImage.naturalWidth > 0){
+
     displayPhoto();
+
   }else{
+
     nextImage.onload = displayPhoto;
     nextImage.onerror = displayPhoto;
+
   }
+}
 
 
 function finishMovie(){
+
   clearInterval(movieTimer);
   movieTimer = null;
+
   document.getElementById("movieContinue").classList.remove("hidden");
+
   document.getElementById("movieCaption").textContent =
     "These are only a few memories. I hope we make many more together. ❤️";
 }
 
+
+// =====================================
+// OPEN BIRTHDAY PAGE
+// Continue goes to voice message
+// =====================================
+
 function openBirthday(){
+
   clearInterval(movieTimer);
+
   document.getElementById("movieScreen").classList.add("hidden");
   document.getElementById("birthdayPage").classList.remove("hidden");
 
   startPetals();
 
   setTimeout(() => {
+
     document.getElementById("voiceMessage").scrollIntoView({
       behavior:"smooth",
       block:"start"
     });
-  }, 150);
+
+  },150);
+
 }
 
 
+// =====================================
 // VOICE MESSAGE BUTTON
+// =====================================
+
 function toggleVoiceMessage(){
+
   const voice = document.getElementById("babyVoice");
   const button = document.getElementById("voiceButton");
   const status = document.getElementById("voiceStatus");
+
   if(voice.paused){
+
     voice.play().then(() => {
+
       button.textContent = "Pause My Message";
       status.textContent = "Playing a little message from me ❤️";
+
     }).catch(() => {
+
       status.textContent = "I couldn't play the recording. Check baby-voice.mp3.";
+
     });
+
   }else{
+
     voice.pause();
+
     button.textContent = "Continue My Message ❤️";
     status.textContent = "Your message is paused.";
+
   }
+}
 
 
 document.getElementById("babyVoice").addEventListener("ended",function(){
-  document.getElementById("voiceButton").textContent = "Listen to My Voice ❤️";
-  document.getElementById("voiceStatus").textContent = "A little message, recorded just for you.";
+
+  document.getElementById("voiceButton").textContent =
+    "Listen to My Voice ❤️";
+
+  document.getElementById("voiceStatus").textContent =
+    "A little message, recorded just for you.";
+
 });
 
+
+// =====================================
 // PHOTO GALLERY
+// =====================================
+
 let galleryIndex = 0;
+
 function updateGallery(){
+
   document.getElementById("galleryPhoto").src = photos[galleryIndex];
-  document.getElementById("galleryCaption").textContent = captions[galleryIndex];
-  document.getElementById("photoCount").textContent = `${galleryIndex+1} / ${photos.length}`;
-}
-function changePhoto(direction){
-  galleryIndex = (galleryIndex + direction + photos.length) % photos.length;
-  updateGallery();
+
+  document.getElementById("galleryCaption").textContent =
+    captions[galleryIndex];
+
+  document.getElementById("photoCount").textContent =
+    `${galleryIndex+1} / ${photos.length}`;
+
 }
 
+
+function changePhoto(direction){
+
+  galleryIndex =
+    (galleryIndex + direction + photos.length) % photos.length;
+
+  updateGallery();
+
+}
+
+
+// =====================================
 // PHOTO VIEWER
+// =====================================
+
 function showPhotoViewer(){
+
   document.getElementById("viewerImage").src = photos[galleryIndex];
+
   document.getElementById("photoViewer").style.display = "flex";
+
 }
+
+
 function closePhotoViewer(){
+
   document.getElementById("photoViewer").style.display = "none";
+
 }
+
+
 document.addEventListener("keydown",event => {
-  if(event.key === "Escape") closePhotoViewer();
+
+  if(event.key === "Escape"){
+    closePhotoViewer();
+  }
+
 });
 
+
+// =====================================
 // BIRTHDAY WISH
+// =====================================
+
 function makeWish(){
+
   document.getElementById("wishText").textContent =
     "May every little wish in your heart find its way to you. Happy Birthday, Baby! ❤️";
+
   document.querySelector(".cake").textContent = "🕯️🎂";
+
 }
 
+
+// =====================================
 // GIFT SURPRISE
+// =====================================
+
 function openGift(){
+
   const message = document.getElementById("giftMessage");
+
   message.classList.toggle("show");
+
   document.querySelector(".gift-icon").textContent =
     message.classList.contains("show") ? "💝" : "🎁";
+
 }
 
+
+// =====================================
 // FLOATING PETALS
+// =====================================
+
 let petalsStarted = false;
+
 function startPetals(){
+
   if(petalsStarted) return;
+
   petalsStarted = true;
+
   setInterval(() => {
+
     const petal = document.createElement("div");
+
     petal.className = "petal";
+
     petal.textContent = Math.random() > 0.5 ? "🌸" : "♥";
+
     petal.style.left = Math.random() * 100 + "vw";
+
     petal.style.fontSize = (12 + Math.random()*13) + "px";
+
     petal.style.animationDuration = (6 + Math.random()*5) + "s";
+
     document.body.appendChild(petal);
+
     setTimeout(() => petal.remove(),12000);
+
   },900);
+
 }
 
+
+// =====================================
 // INITIALIZE GALLERY
+// =====================================
+
 updateGallery();
 
+
+// =====================================
 // AUDIO FILE CHECKS
+// =====================================
+
 document.getElementById("ourSong").addEventListener("error",() => {
+
   console.log("Song file not found. Check assets/photos/our-song.mp3");
+
 });
+
+
 document.getElementById("babyVoice").addEventListener("error",() => {
+
   console.log("Voice file not found. Add assets/photos/baby-voice.mp3 when ready.");
+
 });
 
 </script>
 
 </body>
 </html>
+        
