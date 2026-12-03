@@ -562,7 +562,7 @@ function startMovie(){
       finishMovie();
     }
   },1000 * 25 / photos.length);
-}
+
 
 function showMoviePhoto(){
   const photo = document.getElementById("moviePhoto");
@@ -577,7 +577,7 @@ function showMoviePhoto(){
       caption.textContent = captions[movieIndex];
       photo.style.opacity = "1";
     }, 220);
-  };
+  
 
   if(nextImage.complete && nextImage.naturalWidth > 0){
     displayPhoto();
@@ -585,7 +585,7 @@ function showMoviePhoto(){
     nextImage.onload = displayPhoto;
     nextImage.onerror = displayPhoto;
   }
-}
+
 
 function finishMovie(){
   clearInterval(movieTimer);
@@ -609,7 +609,7 @@ function openBirthday(){
     });
   }, 150);
 }
-}
+
 
 // VOICE MESSAGE BUTTON
 function toggleVoiceMessage(){
@@ -628,7 +628,7 @@ function toggleVoiceMessage(){
     button.textContent = "Continue My Message ❤️";
     status.textContent = "Your message is paused.";
   }
-}
+
 
 document.getElementById("babyVoice").addEventListener("ended",function(){
   document.getElementById("voiceButton").textContent = "Listen to My Voice ❤️";
