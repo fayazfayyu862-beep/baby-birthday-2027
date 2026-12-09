@@ -77,6 +77,18 @@ p{line-height:1.8}
 .open-card h1{font-size:clamp(38px,9vw,58px);margin:15px 0}
 .open-card p{font-size:17px}
 
+.birthday-entry{max-width:340px;margin:24px auto 0}
+.birthday-entry label{display:block;margin-bottom:9px;font:12px Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#bd8797}
+.birthday-entry input{
+  width:100%;padding:15px 16px;border:1px solid #e8c5cf;border-radius:14px;
+  background:#fff;color:#684653;text-align:center;font:17px Arial,sans-serif;
+  letter-spacing:2px;outline:none;box-shadow:0 5px 18px #9e62700c
+}
+.birthday-entry input:focus{border-color:#b96f87;box-shadow:0 0 0 3px #b96f8720}
+.dob-feedback{min-height:28px;margin:10px 0 0;font-size:13px;color:#bd8797}
+.dob-feedback.error{color:#b34462}
+.dob-feedback.success{color:#668b68}
+
 /* Cinematic movie */
 #movieScreen{
   min-height:100vh;background:#170f18;color:white;
@@ -221,6 +233,91 @@ footer{
   font:12px Arial,sans-serif;letter-spacing:1px
 }
 
+
+/* Little journey navigation */
+.little-nav{
+  position:sticky;top:0;z-index:20;background:#fffafbeF;
+  backdrop-filter:blur(10px);padding:10px 12px;
+  border-bottom:1px solid #f0dce2;display:flex;
+  justify-content:center;gap:8px;flex-wrap:wrap;
+}
+.little-nav a{
+  color:#98566d;text-decoration:none;font:12px Arial,sans-serif;
+  padding:9px 12px;border:1px solid #efd5de;border-radius:22px;
+  background:#fff;white-space:nowrap;
+}
+.little-nav a:focus,.little-nav a:hover{background:#f9e8ed;outline:none}
+.song-status{font:13px Arial,sans-serif;color:#f4c9d5;min-height:20px}
+.interactive-card{
+  max-width:650px;margin:25px auto;padding:28px 22px;
+  background:#fff;border:1px solid #f0dce2;border-radius:22px;
+  box-shadow:0 12px 35px #9e627014;
+}
+.envelope-wrap{padding:12px 0 4px}
+.envelope{
+  width:min(260px,75vw);height:165px;margin:18px auto;
+  position:relative;border:0;background:#e8b8c6;border-radius:8px;
+  box-shadow:0 12px 25px #9e627022;display:flex;
+  align-items:center;justify-content:center;color:#fff;font-size:48px;
+  overflow:hidden;
+}
+.envelope:before{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(145deg,transparent 49%,#d99bad 50%),
+             linear-gradient(215deg,transparent 49%,#d99bad 50%);
+  opacity:.95;
+}
+.envelope span{position:relative;z-index:1}
+.secret-content{
+  display:none;text-align:left;background:#fff9e9;
+  border:1px solid #ead9b9;padding:25px 22px;margin:20px auto 0;
+  max-width:560px;line-height:1.9;animation:reveal .5s ease;
+}
+.secret-content.show{display:block}
+.open-when-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;max-width:560px;margin:22px auto;
+}
+.open-when-btn{
+  border:1px solid #efd5de;background:#fff8fa;color:#98566d;
+  padding:16px 10px;border-radius:15px;min-height:65px;
+}
+.open-when-btn:hover{background:#f9e8ed}
+.open-when-message{
+  display:none;text-align:left;background:#fff9e9;
+  border:1px solid #ead9b9;padding:24px;margin:18px auto 0;
+  max-width:560px;border-radius:8px;line-height:1.9;
+}
+.open-when-message.show{display:block;animation:reveal .4s ease}
+.universe{
+  max-width:560px;min-height:260px;margin:25px auto;padding:22px;
+  border-radius:22px;background:radial-gradient(circle at 50% 50%,#44304d,#171322 75%);
+  display:grid;grid-template-columns:repeat(3,1fr);gap:12px;
+  align-items:center;justify-items:center;
+}
+.star-button{
+  border:0;background:transparent;color:#ffe9a8;font-size:32px;
+  padding:10px;filter:drop-shadow(0 0 8px #f7d98b88);
+  transition:transform .2s ease;
+}
+.star-button:hover{transform:scale(1.25)}
+.universe-message{
+  max-width:560px;margin:15px auto 0;min-height:60px;
+  color:#ffeaf0;font-style:italic;line-height:1.8;
+}
+.future-letter{
+  display:none;max-width:560px;margin:20px auto;padding:28px 24px;
+  background:#fff9e9;border:1px solid #ead9b9;text-align:left;
+  line-height:1.95;box-shadow:0 10px 30px #8e684018;
+}
+.future-letter.show{display:block;animation:reveal .5s ease}
+@keyframes reveal{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:480px){
+  .little-nav{gap:6px}
+  .little-nav a{font-size:11px;padding:8px 9px}
+  .open-when-grid{gap:8px}
+}
+
 @media(max-width:480px){
   section{padding:52px 16px}
   .note-grid{gap:9px}
@@ -260,8 +357,22 @@ footer{
       I made a little world filled with memories, feelings,
       and all the things I sometimes struggle to say.
     </p>
-    <p class="script">Are you ready to step inside?</p>
-    <button class="btn" onclick="startMovie()">Open Your Surprise ❤️</button>
+    <p class="script">Before you enter, tell me your birthday, Baby… 🌷</p>
+    <div class="birthday-entry">
+      <label for="babyDob">Your date of birth</label>
+      <input
+        id="babyDob"
+        type="text"
+        inputmode="numeric"
+        autocomplete="bday"
+        placeholder="DD / MM / YYYY"
+        maxlength="10"
+        aria-describedby="dobFeedback"
+        onkeydown="if(event.key === 'Enter') unlockWithBirthday()"
+      >
+      <button class="btn" type="button" onclick="unlockWithBirthday()">Unlock My Surprise ❤️</button>
+      <p id="dobFeedback" class="dob-feedback" aria-live="polite">A little date only you should know. ❤️</p>
+    </div>
   </div>
 </section>
 
@@ -275,6 +386,7 @@ footer{
     <p id="movieCaption" class="movie-caption">
       Some people enter our lives and quietly become our favourite part.
     </p>
+    <p id="songStatus" class="song-status" aria-live="polite">A song for our little movie ❤️</p>
     <div class="movie-controls">
       <button class="btn hidden" id="movieContinue"
               onclick="openBirthday()">Continue ❤️</button>
@@ -302,6 +414,15 @@ footer{
     </button>
   </section>
 
+  <!-- LITTLE WORLD NAVIGATION -->
+  <nav class="little-nav" aria-label="Explore our little world">
+    <a href="#voiceMessage">My Voice</a>
+    <a href="#secretLetter">Secret Letter</a>
+    <a href="#openWhen">Open When</a>
+    <a href="#ourUniverse">Our Universe</a>
+    <a href="#futureLetter">Future Letter</a>
+  </nav>
+
   <!-- VOICE MESSAGE -->
   <section id="voiceMessage">
     <div class="small">Something from my heart</div>
@@ -320,7 +441,7 @@ footer{
   </section>
 
   <!-- OUR STORY -->
-  <section id="ourStory">
+    <section id="ourStory">
     <div class="small">A few pages from our story</div>
     <h2>How It All Began</h2>
     <p>Not every beautiful story begins with a perfect plan.</p>
@@ -448,6 +569,108 @@ footer{
       </p>
 
       <p class="signature">Forever yours,<br>Muhaz ❤️</p>
+    </div>
+  </section>
+
+  <!-- SECRET LETTER -->
+  <section id="secretLetter">
+    <div class="small">A little secret, sealed with love</div>
+    <h2>A Letter Only for You 💌</h2>
+    <div class="interactive-card">
+      <p>Some feelings deserve their own little envelope.</p>
+      <div class="envelope-wrap">
+        <button class="envelope" id="secretEnvelope" onclick="toggleSecretLetter()"
+                aria-expanded="false" aria-controls="secretLetterContent">
+          <span>💌</span>
+        </button>
+      </div>
+      <p class="audio-note">Tap the envelope to open your secret letter.</p>
+      <div class="secret-content" id="secretLetterContent">
+        <h3>For My Baby, ❤️</h3>
+        <p>
+          If I could place one thing inside this envelope, it would be
+          every little thing I sometimes forget to say out loud:
+          that I value you, that your presence matters to me, and that
+          the smallest moments with you can mean more than grand gestures.
+        </p>
+        <p>
+          I don't expect every day to be perfect. I just hope we keep
+          choosing honesty, patience, laughter, and each other as we
+          write the pages still waiting for us.
+        </p>
+        <p class="signature">With all my love,<br>Muhaz ❤️</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- OPEN WHEN LETTERS -->
+  <section id="openWhen">
+    <div class="small">Little letters for different days</div>
+    <h2>Open When… 💗</h2>
+    <p>Choose the letter that matches the moment you're having.</p>
+    <div class="open-when-grid">
+      <button class="open-when-btn" onclick="openWhenLetter('sad')">You're feeling sad</button>
+      <button class="open-when-btn" onclick="openWhenLetter('miss')">You miss me</button>
+      <button class="open-when-btn" onclick="openWhenLetter('doubt')">You doubt yourself</button>
+      <button class="open-when-btn" onclick="openWhenLetter('happy')">You feel happy</button>
+    </div>
+    <div id="openWhenMessage" class="open-when-message" aria-live="polite">
+      <h3 id="openWhenTitle">A little letter for you</h3>
+      <p id="openWhenText"></p>
+      <p class="signature">Always here in your corner,<br>Muhaz ❤️</p>
+    </div>
+  </section>
+
+  <!-- OUR LITTLE UNIVERSE -->
+  <section id="ourUniverse">
+    <div class="small">A sky full of little reminders</div>
+    <h2>Our Little Universe ✨</h2>
+    <p>Tap a star. Each one is holding a little thought for you.</p>
+    <div class="universe">
+      <button class="star-button" onclick="showStarMemory(0)" aria-label="Star one">✦</button>
+      <button class="star-button" onclick="showStarMemory(1)" aria-label="Star two">★</button>
+      <button class="star-button" onclick="showStarMemory(2)" aria-label="Star three">✧</button>
+      <button class="star-button" onclick="showStarMemory(3)" aria-label="Star four">★</button>
+      <button class="star-button" onclick="showStarMemory(4)" aria-label="Star five">✦</button>
+      <button class="star-button" onclick="showStarMemory(5)" aria-label="Star six">✧</button>
+      <button class="star-button" onclick="showStarMemory(6)" aria-label="Star seven">★</button>
+      <button class="star-button" onclick="showStarMemory(7)" aria-label="Star eight">✦</button>
+      <button class="star-button" onclick="showStarMemory(8)" aria-label="Star nine">✧</button>
+    </div>
+    <p id="universeMessage" class="universe-message" aria-live="polite">
+      Somewhere in this little universe, there's a star with your name on it. ❤️
+    </p>
+  </section>
+
+  <!-- LETTER FROM THE FUTURE -->
+  <section id="futureLetter">
+    <div class="small">A message from a day we haven't reached yet</div>
+    <h2>A Letter From Our Future 🌷</h2>
+    <div class="interactive-card">
+      <p>One day, when we look back at this little birthday surprise…</p>
+      <button class="btn" onclick="revealFutureLetter()">Read Our Future Letter ❤️</button>
+      <div id="futureLetterContent" class="future-letter">
+        <h3>Dear Us,</h3>
+        <p>
+          I hope life has given us many reasons to smile since the day
+          this letter was written. I hope we've collected ordinary
+          mornings, silly jokes, new places, quiet evenings, and
+          memories that feel like home.
+        </p>
+        <p>
+          I hope we learned to understand each other better, to say
+          sorry when we needed to, and to celebrate even the smallest
+          wins. And if life became difficult sometimes, I hope we
+          faced those days with patience instead of giving up on
+          understanding one another.
+        </p>
+        <p>
+          Wherever we are when we read this, I hope we remember the
+          two people who once dreamed about all the moments still
+          waiting ahead.
+        </p>
+        <p class="signature">With love for every version of us,<br>Muhaz ❤️</p>
+      </div>
     </div>
   </section>
 
@@ -604,6 +827,36 @@ updateCountdown();
 countdownTimer = setInterval(updateCountdown,1000);
 
 
+
+// =====================================
+// BABY'S BIRTHDAY ENTRY GATE
+// Expected date: 01 January 2008
+// =====================================
+
+function unlockWithBirthday(){
+  const input = document.getElementById("babyDob");
+  const feedback = document.getElementById("dobFeedback");
+  const entered = input.value.trim().replace(/[.\-]/g,"/").replace(/\s/g,"");
+  const validFormats = ["01/01/2008", "1/1/2008"];
+
+  if(!validFormats.includes(entered)){
+    feedback.textContent = "Hmm… that's not quite right, Baby. Try your birthday again. 💗";
+    feedback.classList.remove("success");
+    feedback.classList.add("error");
+    input.setAttribute("aria-invalid","true");
+    input.focus();
+    return;
+  }
+
+  feedback.textContent = "That's my Baby. Come on in. ❤️";
+  feedback.classList.remove("error");
+  feedback.classList.add("success");
+  input.removeAttribute("aria-invalid");
+  input.disabled = true;
+  document.querySelector(".birthday-entry button").disabled = true;
+  setTimeout(startMovie, 650);
+}
+
 // =====================================
 // PHOTO LIST
 // =====================================
@@ -631,7 +884,7 @@ const captions = [
   "The smallest moments sometimes mean the most.",
   "If happiness had a picture, I would want it to look like this.",
   "Distance, time, and life cannot erase memories that matter.",
-  "Every little memory has a place in my heart.",
+    "Every little memory has a place in my heart.",
   "I hope we create a thousand more moments like these.",
   "You made ordinary days feel a little more beautiful.",
   "Some memories never get old, no matter how much time passes.",
@@ -648,91 +901,93 @@ const captions = [
 // =====================================
 
 let movieIndex = 0;
-let movieTimer = null;
+let movieRunId = 0;
+let movieIsRunning = false;
 
-function startMovie(){
+function wait(ms){
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
 
+function loadMovieImage(src){
+  return new Promise(resolve => {
+    const image = new Image();
+    image.onload = () => resolve({ok:true, src});
+    image.onerror = () => resolve({ok:false, src});
+    image.src = src;
+    if(image.complete){
+      resolve({ok:image.naturalWidth > 0, src});
+    }
+  });
+}
+
+async function showMoviePhoto(index, runId){
+  const photo = document.getElementById("moviePhoto");
+  const caption = document.getElementById("movieCaption");
+  const result = await loadMovieImage(photos[index]);
+
+  if(runId !== movieRunId) return false;
+
+  if(!result.ok){
+    caption.textContent = `A memory photo (${index + 1}) could not be loaded.`;
+    return false;
+  }
+
+  photo.style.opacity = "0";
+  await wait(450);
+  if(runId !== movieRunId) return false;
+
+  photo.src = result.src;
+  caption.textContent = captions[index];
+  await wait(60);
+  photo.style.opacity = "1";
+  await wait(450);
+  return runId === movieRunId;
+}
+
+async function startMovie(){
   document.getElementById("entrance").classList.add("hidden");
   document.getElementById("movieScreen").classList.remove("hidden");
 
-  // Start the song after the user's tap
   const song = document.getElementById("ourSong");
-
+  const songStatus = document.getElementById("songStatus");
   song.volume = 0.75;
+  song.playbackRate = 1;
 
-  song.play().catch(() => {
-    console.log("Check assets/photos/our-song.mp3 if the song does not play.");
-  });
+  songStatus.textContent = "Loading our song…";
+  try{
+    await song.play();
+    songStatus.textContent = "Playing our song for Baby ❤️";
+  }catch(error){
+    songStatus.textContent = "The photos will play, but the song couldn't start. Check our-song.mp3.";
+  }
 
+  movieRunId++;
+  const thisRun = movieRunId;
+  movieIsRunning = true;
   movieIndex = 0;
-
   document.getElementById("movieContinue").classList.add("hidden");
 
-  showMoviePhoto();
+  for(let i = 0; i < photos.length; i++){
+    if(thisRun !== movieRunId) return;
+    movieIndex = i;
+    await showMoviePhoto(i, thisRun);
+    if(thisRun !== movieRunId) return;
+    // Keep a calm cinematic pace without overlapping photo transitions.
+    await wait(1150);
+  }
 
-  clearInterval(movieTimer);
-
-  // 15 photos finish in approximately 25 seconds
-  movieTimer = setInterval(() => {
-
-    if(movieIndex < photos.length - 1){
-
-      movieIndex++;
-      showMoviePhoto();
-
-    }else{
-
-      finishMovie();
-
-    }
-
-  },1000 * 25 / photos.length);
-}
-
-
-function showMoviePhoto(){
-
-  const photo = document.getElementById("moviePhoto");
-  const caption = document.getElementById("movieCaption");
-  const nextImage = preloadedPhotos[movieIndex];
-
-  const displayPhoto = () => {
-
-    photo.style.opacity = "0";
-
-    setTimeout(() => {
-
-      photo.src = nextImage.src;
-      caption.textContent = captions[movieIndex];
-      photo.style.opacity = "1";
-
-    },220);
-  };
-
-  if(nextImage.complete && nextImage.naturalWidth > 0){
-
-    displayPhoto();
-
-  }else{
-
-    nextImage.onload = displayPhoto;
-    nextImage.onerror = displayPhoto;
-
+  if(thisRun === movieRunId){
+    movieIsRunning = false;
+    finishMovie();
   }
 }
 
-
 function finishMovie(){
-
-  clearInterval(movieTimer);
-  movieTimer = null;
-
+  movieIsRunning = false;
   document.getElementById("movieContinue").classList.remove("hidden");
-
   document.getElementById("movieCaption").textContent =
     "These are only a few memories. I hope we make many more together. ❤️";
 }
-
 
 // =====================================
 // OPEN BIRTHDAY PAGE
@@ -741,7 +996,8 @@ function finishMovie(){
 
 function openBirthday(){
 
-  clearInterval(movieTimer);
+  movieRunId++;
+  movieIsRunning = false;
 
   document.getElementById("movieScreen").classList.add("hidden");
   document.getElementById("birthdayPage").classList.remove("hidden");
@@ -764,46 +1020,141 @@ function openBirthday(){
 // VOICE MESSAGE BUTTON
 // =====================================
 
-function toggleVoiceMessage(){
+let songWasPlayingBeforeVoice = false;
 
+function updateVoiceButton(){
   const voice = document.getElementById("babyVoice");
   const button = document.getElementById("voiceButton");
-  const status = document.getElementById("voiceStatus");
+  if(!voice || !button) return;
 
-  if(voice.paused){
-
-    voice.play().then(() => {
-
-      button.textContent = "Pause My Message";
-      status.textContent = "Playing a little message from me ❤️";
-
-    }).catch(() => {
-
-      status.textContent = "I couldn't play the recording. Check baby-voice.mp3.";
-
-    });
-
-  }else{
-
-    voice.pause();
-
+  if(!voice.paused){
+    button.textContent = "Pause My Message";
+  }else if(voice.currentTime > 0 && !voice.ended){
     button.textContent = "Continue My Message ❤️";
-    status.textContent = "Your message is paused.";
-
+  }else{
+    button.textContent = "Listen to My Voice ❤️";
   }
 }
 
+async function toggleVoiceMessage(){
+  const voice = document.getElementById("babyVoice");
+  const song = document.getElementById("ourSong");
+  const status = document.getElementById("voiceStatus");
+
+  if(voice.paused){
+    songWasPlayingBeforeVoice = !song.paused && !song.ended;
+    if(songWasPlayingBeforeVoice){
+      song.pause();
+    }
+
+    try{
+      await voice.play();
+      status.textContent = "Playing a little message from me ❤️";
+      updateVoiceButton();
+    }catch(error){
+      status.textContent = "I couldn't play the recording. Check assets/photos/baby-voice.mp3.";
+      if(songWasPlayingBeforeVoice){
+        song.play().catch(() => {});
+      }
+      songWasPlayingBeforeVoice = false;
+      updateVoiceButton();
+    }
+  }else{
+    voice.pause();
+    status.textContent = "Your message is paused.";
+    updateVoiceButton();
+
+    if(songWasPlayingBeforeVoice){
+      song.play().catch(() => {});
+      songWasPlayingBeforeVoice = false;
+    }
+  }
+}
 
 document.getElementById("babyVoice").addEventListener("ended",function(){
-
-  document.getElementById("voiceButton").textContent =
-    "Listen to My Voice ❤️";
-
   document.getElementById("voiceStatus").textContent =
     "A little message, recorded just for you.";
+  updateVoiceButton();
 
+  if(songWasPlayingBeforeVoice){
+    const song = document.getElementById("ourSong");
+    song.play().catch(() => {});
+  }
+  songWasPlayingBeforeVoice = false;
 });
 
+document.getElementById("babyVoice").addEventListener("error",function(){
+  document.getElementById("voiceStatus").textContent =
+    "The voice recording couldn't load. Check assets/photos/baby-voice.mp3.";
+  updateVoiceButton();
+  if(songWasPlayingBeforeVoice){
+    document.getElementById("ourSong").play().catch(() => {});
+  }
+  songWasPlayingBeforeVoice = false;
+});
+
+// =====================================
+// NEW INTERACTIVE LOVE LETTERS
+// =====================================
+
+function toggleSecretLetter(){
+  const content = document.getElementById("secretLetterContent");
+  const envelope = document.getElementById("secretEnvelope");
+  const isOpen = content.classList.toggle("show");
+  envelope.setAttribute("aria-expanded", String(isOpen));
+  envelope.querySelector("span").textContent = isOpen ? "💗" : "💌";
+}
+
+const openWhenLetters = {
+  sad: {
+    title: "Open when you're feeling sad ❤️",
+    text: "Baby, you don't have to pretend to be okay every moment. Take a breath, give yourself some kindness, and remember that one difficult day does not define your whole life. I hope tomorrow feels a little lighter. You deserve gentleness, especially from yourself."
+  },
+  miss: {
+    title: "Open when you miss me 💌",
+    text: "If I could, I'd sit beside you for a while, listen to everything on your mind, and make you smile over something silly. Until that moment, remember that the little memories we made are still ours to keep. Sending you the biggest hug."
+  },
+  doubt: {
+    title: "Open when you doubt yourself 🌷",
+    text: "Please don't measure your worth by one mistake, one bad day, or somebody else's opinion. You have your own strengths, your own pace, and your own way of shining. I hope you keep believing in the person you are becoming."
+  },
+  happy: {
+    title: "Open when you're happy ✨",
+    text: "I hope you let yourself enjoy every bit of this moment. Celebrate the little wins, laugh loudly, take pictures, and keep a piece of this happiness with you. Your joy matters, and I love seeing you find reasons to smile."
+  }
+};
+
+function openWhenLetter(key){
+  const letter = openWhenLetters[key];
+  if(!letter) return;
+  document.getElementById("openWhenTitle").textContent = letter.title;
+  document.getElementById("openWhenText").textContent = letter.text;
+  document.getElementById("openWhenMessage").classList.add("show");
+}
+
+const starMemories = [
+  "One little message can become the beginning of a story you never expected. ❤️",
+  "May 10, 2018 — the day I first noticed you. A small moment that stayed with me.",
+  "Some conversations become memories before we even realise it.",
+  "I hope we never stop finding reasons to laugh together.",
+  "2022 — finally meeting beyond the screen became another page in our story.",
+  "You don't need to be perfect to be precious to someone.",
+  "May we keep making ordinary days worth remembering.",
+  "No matter how big the world feels, I hope you always find a little peace.",
+  "My favourite part of this universe is the chance to share some of it with you. ❤️"
+];
+
+function showStarMemory(index){
+  document.getElementById("universeMessage").textContent = starMemories[index] || "";
+}
+
+function revealFutureLetter(){
+  const letter = document.getElementById("futureLetterContent");
+  letter.classList.toggle("show");
+  if(letter.classList.contains("show")){
+    setTimeout(() => letter.scrollIntoView({behavior:"smooth",block:"nearest"}),80);
+  }
+}
 
 // =====================================
 // PHOTO GALLERY
@@ -939,21 +1290,39 @@ updateGallery();
 // AUDIO FILE CHECKS
 // =====================================
 
+document.getElementById("ourSong").playbackRate = 1;
+document.getElementById("ourSong").addEventListener("loadedmetadata",() => {
+  document.getElementById("ourSong").playbackRate = 1;
+});
+
 document.getElementById("ourSong").addEventListener("error",() => {
+  const status = document.getElementById("songStatus");
+  if(status) status.textContent = "Song file couldn't load. Check assets/photos/our-song.mp3.";
+});
 
-  console.log("Song file not found. Check assets/photos/our-song.mp3");
+document.getElementById("ourSong").addEventListener("waiting",() => {
+  const status = document.getElementById("songStatus");
+  if(status && !document.getElementById("ourSong").paused){
+    status.textContent = "Loading the next part of the song…";
+  }
+});
 
+document.getElementById("ourSong").addEventListener("playing",() => {
+  const status = document.getElementById("songStatus");
+  if(status) status.textContent = "Playing our song for Baby ❤️";
+});
+
+document.getElementById("ourSong").addEventListener("ratechange",() => {
+  document.getElementById("ourSong").playbackRate = 1;
 });
 
 
 document.getElementById("babyVoice").addEventListener("error",() => {
-
-  console.log("Voice file not found. Add assets/photos/baby-voice.mp3 when ready.");
-
+  document.getElementById("voiceStatus").textContent =
+    "Voice file couldn't load. Add assets/photos/baby-voice.mp3.";
 });
 
 </script>
 
 </body>
 </html>
-        
